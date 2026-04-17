@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FillPro Systems — Soluciones Automatizadas de Embotellamiento</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Bebas Neue (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+
+  <!-- =============================================
+       THREE.JS — Cargado de forma síncrona para
+       que esté disponible cuando script.js (diferido)
+       se ejecute. Orden importante: three → loaders → controls
+  ============================================= -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/MTLLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- Script principal -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- =============================================
+       NAVBAR
+  ============================================= -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+
+      <!-- LOGO -->
+      <a href="#inicio" class="nav-logo">
+        <img
+          src="img/logo.png"
+          alt="Logo FillPro Systems"
+          class="logo-img"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <span class="logo-text" style="display:none;">
+          <span class="logo-fill">Fill</span><span class="logo-pro">Pro</span>
+        </span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#quienes-somos">Quiénes Somos</a></li>
+        <li><a href="#sector">Sector</a></li>
+        <li><a href="#problema">Problema</a></li>
+        <li><a href="#sistema">Sistema</a></li>
+        <li><a href="#modelo-3d">Modelo 3D</a></li>
+        <li><a href="#componentes">Componentes</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =============================================
+       SECCIÓN 1: HERO
+  ============================================= -->
+  <section class="hero" id="inicio">
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-particles" id="hero-particles"></div>
+
+    <div class="hero-content fade-in">
+      <div class="hero-badge">Proyecto Universitario · Grupo 3</div>
+      <h1 class="hero-title">
+        <span class="title-fill">Fill</span><span class="title-pro">Pro</span><br />
+        <span class="title-systems">Systems</span>
+      </h1>
+      <p class="hero-subtitle">
+        Soluciones automatizadas de precisión para sistemas de embotellamiento industrial
+      </p>
+      <div class="hero-actions">
+        <a href="#sistema" class="btn btn-primary">Ver Sistema</a>
+        <a href="#quienes-somos" class="btn btn-ghost">Conocer el Proyecto</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">5</span>
+          <span class="stat-label">Etapas del proceso</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">6</span>
+          <span class="stat-label">Componentes clave</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Automatizado</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual fade-in-delay">
+      <div class="machine-illustration">
+        <div class="machine-body">
+          <div class="machine-pipe"></div>
+          <div class="machine-valve"></div>
+          <div class="machine-bottle">
+            <div class="liquid-fill" id="liquid-fill"></div>
+          </div>
+          <div class="machine-conveyor">
+            <div class="conveyor-belt"></div>
+          </div>
+        </div>
+        <div class="machine-pulse"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECCIÓN 2: QUIÉNES SOMOS
+  ============================================= -->
+  <section class="section section-dark" id="quienes-somos">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Acerca de nosotros</span>
+        <h2>¿Quiénes Somos?</h2>
+        <p class="section-desc">
+          FillPro Systems es una empresa ficticia creada en el marco de un proyecto académico universitario,
+          diseñada para representar una solución tecnológica real en la industria del embotellamiento automatizado.
+        </p>
+      </div>
+
+      <div class="about-grid reveal">
+        <div class="about-card">
+          <div class="about-icon"><i data-lucide="building-2"></i></div>
+          <h3>La Empresa</h3>
+          <p>
+            FillPro Systems nace como respuesta a la necesidad de automatizar procesos de embotellamiento
+            en pequeñas y medianas empresas productoras de bebidas, agua purificada y alimentos líquidos.
+          </p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon"><i data-lucide="graduation-cap"></i></div>
+          <h3>El Proyecto</h3>
+          <p>
+            Este sistema es el resultado del trabajo del Grupo 3, desarrollado como proyecto académico
+            universitario integrando mecatrónica, automatización industrial y electrónica aplicada.
+          </p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon"><i data-lucide="target"></i></div>
+          <h3>La Misión</h3>
+          <p>
+            Diseñar y demostrar un sistema automatizado funcional, preciso y escalable que resuelva
+            los problemas del llenado manual y mejore la eficiencia en líneas de producción.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECCIÓN 3: SECTOR INDUSTRIAL
+  ============================================= -->
+  <section class="section section-light" id="sector">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Contexto del proyecto</span>
+        <h2>Sector Industrial</h2>
+        <p class="section-desc">
+          FillPro Systems opera en la intersección de tres industrias clave, generando impacto directo
+          en producción, calidad y eficiencia operativa.
+        </p>
+      </div>
+
+      <div class="sector-cards reveal">
+        <div class="sector-card">
+          <div class="sector-icon"><i data-lucide="cpu"></i></div>
+          <h3>Automatización Industrial</h3>
+          <p>Control inteligente de procesos mediante sensores, microcontroladores y actuadores integrados.</p>
+          <div class="sector-tag">Industria 4.0</div>
+        </div>
+        <div class="sector-card">
+          <div class="sector-icon"><i data-lucide="droplets"></i></div>
+          <h3>Alimentos y Bebidas</h3>
+          <p>Aplicable en plantas embotelladoras de agua purificada, jugos, refrescos y bebidas en general.</p>
+          <div class="sector-tag">F&amp;B</div>
+        </div>
+        <div class="sector-card">
+          <div class="sector-icon"><i data-lucide="settings-2"></i></div>
+          <h3>Sistemas Mecatrónicos</h3>
+          <p>Integración de mecánica, electrónica e informática para construir soluciones robustas y eficientes.</p>
+          <div class="sector-tag">Mecatrónica</div>
+        </div>
+      </div>
+
+      <div class="applications reveal">
+        <h3 class="app-title">Aplicaciones directas del sistema</h3>
+        <div class="app-list">
+          <div class="app-item"><i data-lucide="check-circle"></i> Plantas embotelladoras industriales</div>
+          <div class="app-item"><i data-lucide="check-circle"></i> Producción de agua purificada</div>
+          <div class="app-item"><i data-lucide="check-circle"></i> Líneas de jugos y sodas</div>
+          <div class="app-item"><i data-lucide="check-circle"></i> Microempresas y PYMEs del sector bebidas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECCIÓN 4: PROBLEMA
+  ============================================= -->
+  <section class="section section-dark problem-section" id="problema">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Diagnóstico</span>
+        <h2>Problema a Resolver</h2>
+        <p class="section-desc">
+          La mayoría de los procesos de embotellamiento en pequeñas industrias presentan serias deficiencias
+          que generan pérdidas económicas y baja calidad del producto final.
+        </p>
+      </div>
+
+      <div class="problem-grid reveal">
+        <div class="problem-card">
+          <div class="problem-icon error"><i data-lucide="users"></i></div>
+          <h4>Mano de Obra Constante</h4>
+          <p>Los procesos manuales requieren operarios permanentes, incrementando costos operativos.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon error"><i data-lucide="alert-triangle"></i></div>
+          <h4>Errores de Llenado</h4>
+          <p>Sobrellenado o subllenado frecuente por falta de control preciso del volumen.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon error"><i data-lucide="timer-off"></i></div>
+          <h4>Baja Eficiencia</h4>
+          <p>Producción lenta e irregular que no responde a la demanda del mercado actual.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon error"><i data-lucide="trash-2"></i></div>
+          <h4>Desperdicio de Producto</h4>
+          <p>Pérdidas económicas significativas por derrames, fallos de sellado y control deficiente.</p>
+        </div>
+      </div>
+
+      <div class="problem-statement reveal">
+        <div class="statement-bar"></div>
+        <p>
+          <strong>Problema principal:</strong> Existe una clara ausencia de sistemas automatizados accesibles,
+          precisos y eficientes para el llenado y sellado de botellas en la pequeña y mediana industria.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECCIÓN 5: JUSTIFICACIÓN
+  ============================================= -->
+  <section class="section section-light" id="justificacion">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">¿Por qué este proyecto?</span>
+        <h2>Justificación</h2>
+        <p class="section-desc">
+          La implementación de un sistema automatizado de embotellamiento representa una inversión estratégica
+          con beneficios tangibles y sostenibles a corto y largo plazo.
+        </p>
+      </div>
+
+      <div class="justification-list reveal">
+        <div class="just-item">
+          <span class="just-number">01</span>
+          <div class="just-content">
+            <h4>Reducción de Costos Operativos</h4>
+            <p>La automatización elimina la necesidad de múltiples operadores manuales, reduciendo el gasto en mano de obra de manera significativa.</p>
+          </div>
+        </div>
+        <div class="just-item">
+          <span class="just-number">02</span>
+          <div class="just-content">
+            <h4>Mayor Precisión en el Llenado</h4>
+            <p>Los sensores y el control electrónico garantizan volúmenes exactos en cada botella, eliminando errores humanos.</p>
+          </div>
+        </div>
+        <div class="just-item">
+          <span class="just-number">03</span>
+          <div class="just-content">
+            <h4>Incremento en la Velocidad de Producción</h4>
+            <p>La línea automatizada trabaja de forma continua y consistente, aumentando la capacidad productiva.</p>
+          </div>
+        </div>
+        <div class="just-item">
+          <span class="just-number">04</span>
+          <div class="just-content">
+            <h4>Escalabilidad del Sistema</h4>
+            <p>El diseño modular permite adaptar el sistema a distintos tamaños de producción, desde microempresas hasta plantas industriales.</p>
+          </div>
+        </div>
+        <div class="just-item">
+          <span class="just-number">05</span>
+          <div class="just-content">
+            <h4>Disminución del Error Humano</h4>
+            <p>El proceso controlado por microcontrolador garantiza consistencia en cada ciclo, independientemente del turno de trabajo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECCIÓN 6: DESCRIPCIÓN DEL SISTEMA
+  ============================================= -->
+  <section class="section section-accent" id="sistema">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Solución tecnológica</span>
+        <h2>Descripción del Sistema</h2>
+        <p class="section-desc">
+          FillPro Systems diseña una línea automatizada completa que integra transporte, detección,
+          llenado, control de nivel y sellado en un único flujo de producción continuo.
+        </p>
+      </div>
+
+      <div class="system-overview reveal">
+        <div class="system-text">
+          <p>
+            El sistema consiste en una <strong>línea automatizada de embotellamiento</strong> controlada por
+            un microcontrolador central que coordina todos los subsistemas. Desde el ingreso de la botella
+            vacía hasta la salida sellada, cada etapa se ejecuta de forma precisa y automática.
+          </p>
+          <p>
+            El proceso integra <strong>sensores de posición y nivel</strong>, una <strong>bomba de llenado</strong>,
+            un <strong>sistema de sellado</strong> y una <strong>banda transportadora</strong> coordinados
+            en tiempo real para garantizar la calidad de cada unidad producida.
+          </p>
+          <ul class="system-features">
+            <li><i data-lucide="zap"></i> Control en tiempo real por microcontrolador</li>
+            <li><i data-lucide="layers"></i> Arquitectura modular y escalable</li>
+            <li><i data-lucide="shield-check"></i> Detección automática de errores</li>
+            <li><i data-lucide="activity"></i> Monitoreo continuo del proceso</li>
+          </ul>
+        </div>
+        <div class="system-diagram">
+          <div class="flow-diagram">
+            <div class="flow-node active">
+              <div class="fn-icon"><i data-lucide="package"></i></div>
+              <div class="fn-label">Botella entrada</div>
+            </div>
+            <div class="flow-arrow"><i data-lucide="arrow-right"></i></div>
+            <div class="flow-node">
+              <div class="fn-icon"><i data-lucide="scan"></i></div>
+              <div class="fn-label">Detección</div>
+            </div>
+            <div class="flow-arrow"><i data-lucide="arrow-right"></i></div>
+            <div class="flow-node">
+              <div class="fn-icon"><i data-lucide="droplets"></i></div>
+              <div class="fn-label">Llenado</div>
+            </div>
+            <div class="flow-arrow"><i data-lucide="arrow-right"></i></div>
+            <div class="flow-node">
+              <div class="fn-icon"><i data-lucide="disc"></i></div>
+              <div class="fn-label">Sellado</div>
+            </div>
+            <div class="flow-arrow"><i data-lucide="arrow-right"></i></div>
+            <div class="flow-node">
+              <div class="fn-icon"><i data-lucide="check-circle-2"></i></div>
+              <div class="fn-label">Producto listo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECCIÓN 6B: MODELO 3D INTERACTIVO
+       (nueva sección — Three.js OBJ Viewer)
+  ============================================= -->
+  <section class="section section-dark viewer3d-section" id="modelo-3d">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <span class="section-tag">Vista Técnica 3D</span>
+        <h2>Modelo 3D Interactivo</h2>
+        <p class="section-desc">
+          Explora el prototipo real de la banda transportadora de FillPro Systems.
+          Rota, amplía e inspecciona cada detalle técnico del diseño en tiempo real.
+        </p>
+      </div>
+
+      <!-- Card principal del visor -->
+      <div class="viewer3d-wrapper reveal">
+        <div class="viewer3d-card">
+
+          <!-- Encabezado técnico de la card -->
+          <div class="viewer3d-header">
+            <div class="viewer3d-title-group">
+              <div class="viewer3d-status-dot"></div>
+              <span class="viewer3d-title">FillPro Systems &mdash; Banda Transportadora</span>
+              <span class="viewer3d-chip">OBJ 3D</span>
+            </div>
+            <div class="viewer3d-actions">
+              <button id="btn-reset-cam" class="viewer3d-btn" title="Reiniciar vista">
+                <i data-lucide="refresh-cw"></i>
+                <span>Reiniciar</span>
+              </button>
+              <button id="btn-autorotate" class="viewer3d-btn viewer3d-btn--active" title="Auto rotación">
+                <i data-lucide="rotate-3d"></i>
+                <span>Auto-Rotar</span>
+              </button>
+              <button id="btn-fullscreen" class="viewer3d-btn viewer3d-btn--icon" title="Pantalla completa">
+                <i data-lucide="maximize-2"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Contenedor del canvas 3D -->
+          <div class="viewer3d-canvas-wrap" id="viewer3d-container">
+
+            <!-- Estado: cargando -->
+            <div class="viewer3d-overlay" id="viewer3d-loading">
+              <div class="viewer3d-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring spinner-ring--2"></div>
+              </div>
+              <p class="viewer3d-overlay-title">Cargando modelo 3D&hellip;</p>
+              <p class="viewer3d-overlay-sub">Banda transportadora · FillPro Systems</p>
+            </div>
+
+            <!-- Estado: error -->
+            <div class="viewer3d-overlay viewer3d-overlay--error" id="viewer3d-error" style="display:none;">
+              <div class="viewer3d-error-icon">
+                <i data-lucide="alert-triangle"></i>
+              </div>
+              <p class="viewer3d-overlay-title">No se pudo cargar el modelo</p>
+              <p class="viewer3d-overlay-sub">
+                Asegúrate de colocar el archivo <code>modelo-fillpro.obj</code><br>
+                dentro de la carpeta <code>models/</code>
+              </p>
+            </div>
+
+          </div><!-- /viewer3d-canvas-wrap -->
+
+          <!-- Footer de ayuda e información -->
+          <div class="viewer3d-footer">
+            <div class="viewer3d-hints">
+              <span><i data-lucide="mouse-pointer-2"></i> Arrastrar: rotar</span>
+              <span class="hint-sep">·</span>
+              <span><i data-lucide="zoom-in"></i> Scroll: zoom</span>
+              <span class="hint-sep">·</span>
+              <span><i data-lucide="move"></i> Clic derecho: mover</span>
+            </div>
+            <div class="viewer3d-brand">
+              <span>FillPro Systems © Grupo 3</span>
+            </div>
+          </div>
+
+        </div><!-- /viewer3d-card -->
+
+        <!-- Decoración lateral: specs técnicas -->
+        <div class="viewer3d-specs">
+          <div class="spec-item">
+            <span class="spec-label">Motor</span>
+            <span class="spec-value">DC / AC</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Control</span>
+            <span class="spec-value">Arduino</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Sensor</span>
+            <span class="spec-value">IR Pos.</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Formato</span>
+            <span class="spec-value">OBJ 3D</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Renderer</span>
+            <span class="spec-value">Three.js</span>
+          </div>
+        </div>
+
+      </div><!-- /viewer3d-wrapper -->
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECCIÓN 7: COMPONENTES
+  ============================================= -->
+  <section class="section section-dark" id="componentes">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Arquitectura del sistema</span>
+        <h2>Componentes del Sistema</h2>
+        <p class="section-desc">
+          Cada componente del sistema FillPro cumple una función específica y trabaja en conjunto
+          para garantizar un proceso automatizado eficiente y confiable.
+        </p>
+      </div>
+
+      <div class="components-grid reveal">
+
+        <div class="component-card">
+          <div class="comp-number">01</div>
+          <div class="comp-icon"><i data-lucide="conveyor-belt" class="icon-fallback"></i></div>
+          <h3>Banda Transportadora</h3>
+          <p>Transporta las botellas a lo largo de la línea de producción a velocidad controlada.</p>
+          <div class="comp-details">
+            <span><i data-lucide="zap-off"></i> Motor DC / AC</span>
+            <span><i data-lucide="sliders-horizontal"></i> Control de velocidad</span>
+          </div>
+        </div>
+
+        <div class="component-card">
+          <div class="comp-number">02</div>
+          <div class="comp-icon"><i data-lucide="radar"></i></div>
+          <h3>Sensor de Posición</h3>
+          <p>Detecta cuando la botella ha llegado a la posición de llenado y detiene la banda.</p>
+          <div class="comp-details">
+            <span><i data-lucide="radio"></i> Infrarrojo / Ultrasónico</span>
+            <span><i data-lucide="map-pin"></i> Detección de posición</span>
+          </div>
+        </div>
+
+        <div class="component-card">
+          <div class="comp-number">03</div>
+          <div class="comp-icon"><i data-lucide="droplets"></i></div>
+          <h3>Sistema de Llenado</h3>
+          <p>Bomba que activa el flujo de líquido cuando la botella está correctamente posicionada.</p>
+          <div class="comp-details">
+            <span><i data-lucide="waves"></i> Bomba sumergible / peristáltica</span>
+            <span><i data-lucide="toggle-left"></i> Válvula de control</span>
+          </div>
+        </div>
+
+        <div class="component-card">
+          <div class="comp-number">04</div>
+          <div class="comp-icon"><i data-lucide="gauge"></i></div>
+          <h3>Sensor de Nivel</h3>
+          <p>Detecta el nivel de llenado exacto y detiene la bomba al alcanzar el volumen deseado.</p>
+          <div class="comp-details">
+            <span><i data-lucide="thermometer"></i> Sensor de nivel</span>
+            <span><i data-lucide="timer"></i> Temporización calibrada</span>
+          </div>
+        </div>
+
+        <div class="component-card">
+          <div class="comp-number">05</div>
+          <div class="comp-icon"><i data-lucide="lock"></i></div>
+          <h3>Sistema de Sellado</h3>
+          <p>Coloca y ajusta la tapa de la botella una vez que el llenado ha finalizado correctamente.</p>
+          <div class="comp-details">
+            <span><i data-lucide="rotate-cw"></i> Motor con torque</span>
+            <span><i data-lucide="arrow-down-to-line"></i> Sistema de presión</span>
+          </div>
+        </div>
+
+        <div class="component-card">
+          <div class="comp-number">06</div>
+          <div class="comp-icon"><i data-lucide="cpu"></i></div>
+          <h3>Unidad de Control</h3>
+          <p>Microcontrolador central que coordina sensores, motor, bomba y sellado en tiempo real.</p>
+          <div class="comp-details">
+            <span><i data-lucide="circuit-board"></i> Arduino / PLC</span>
+            <span><i data-lucide="git-merge"></i> Lógica de control</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECCIÓN 8: SECUENCIA DEL PROCESO
+  ============================================= -->
+  <section class="section section-light" id="proceso">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Flujo operativo</span>
+        <h2>Secuencia del Proceso</h2>
+        <p class="section-desc">
+          El sistema sigue una secuencia lógica y automatizada de cinco pasos que garantizan
+          la producción continua y eficiente de botellas llenadas y selladas.
+        </p>
+      </div>
+
+      <div class="timeline reveal">
+
+        <div class="timeline-item">
+          <div class="tl-number">1</div>
+          <div class="tl-connector"></div>
+          <div class="tl-card">
+            <div class="tl-icon"><i data-lucide="move-right"></i></div>
+            <h4>Avance por la Banda</h4>
+            <p>La botella vacía es colocada en la banda transportadora e inicia su recorrido hacia la zona de llenado.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-number">2</div>
+          <div class="tl-connector"></div>
+          <div class="tl-card">
+            <div class="tl-icon"><i data-lucide="scan-line"></i></div>
+            <h4>Detección de Posición</h4>
+            <p>El sensor de posición detecta la botella y envía la señal al microcontrolador para detener la banda.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-number">3</div>
+          <div class="tl-connector"></div>
+          <div class="tl-card">
+            <div class="tl-icon"><i data-lucide="droplets"></i></div>
+            <h4>Llenado Automático</h4>
+            <p>La bomba se activa y comienza el llenado controlado de la botella con el líquido del producto.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-number">4</div>
+          <div class="tl-connector"></div>
+          <div class="tl-card">
+            <div class="tl-icon"><i data-lucide="gauge-circle"></i></div>
+            <h4>Control de Nivel</h4>
+            <p>El sensor de nivel detecta que la botella está llena y envía la señal para detener la bomba.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-number">5</div>
+          <div class="tl-connector"></div>
+          <div class="tl-card">
+            <div class="tl-icon"><i data-lucide="package-check"></i></div>
+            <h4>Sellado y Salida</h4>
+            <p>El sistema de sellado coloca la tapa, la banda vuelve a activarse y el producto terminado avanza.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECCIÓN 9: EQUIPO / FUNDADORES
+  ============================================= -->
+  <section class="section section-dark" id="equipo">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Grupo 3</span>
+        <h2>Fundadores y Equipo de FillPro Systems</h2>
+        <p class="section-desc">
+          El equipo detrás de FillPro Systems está compuesto por estudiantes comprometidos con la
+          innovación tecnológica y la automatización industrial.
+        </p>
+      </div>
+
+      <div class="team-grid reveal">
+
+        <div class="team-card">
+          <div class="team-avatar"><span>EE</span></div>
+          <h3>Eric Espinosa</h3>
+          <p class="team-role">Co-Fundador · Automatización</p>
+          <div class="team-divider"></div>
+          <p class="team-desc">Especialista en sistemas de control y automatización de procesos industriales.</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar"><span>JM</span></div>
+          <h3>Jovani Montenegro</h3>
+          <p class="team-role">Co-Fundador · Electrónica</p>
+          <div class="team-divider"></div>
+          <p class="team-desc">Enfocado en el diseño de circuitos y la integración de sensores electrónicos.</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar"><span>DD</span></div>
+          <h3>Diego De León</h3>
+          <p class="team-role">Co-Fundador · Mecatrónica</p>
+          <div class="team-divider"></div>
+          <p class="team-desc">Responsable del diseño mecánico y la integración física del sistema de llenado.</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar"><span>WE</span></div>
+          <h3>Walter Eleta</h3>
+          <p class="team-role">Co-Fundador · Programación</p>
+          <div class="team-divider"></div>
+          <p class="team-desc">Desarrollador de la lógica de control y la programación del microcontrolador.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECCIÓN 10: CIERRE / CONCLUSIÓN
+  ============================================= -->
+  <section class="section section-closing" id="cierre">
+    <div class="closing-bg"></div>
+    <div class="container">
+      <div class="closing-content reveal">
+        <span class="section-tag">Conclusión</span>
+        <h2>Innovación que Transforma la Industria</h2>
+        <p>
+          FillPro Systems demuestra que la automatización industrial no es exclusiva de grandes corporaciones.
+          Con ingeniería precisa, componentes accesibles y una arquitectura bien diseñada, es posible transformar
+          procesos manuales en líneas de producción eficientes, escalables y de alta calidad.
+        </p>
+        <div class="closing-pillars">
+          <div class="pillar">
+            <i data-lucide="zap"></i>
+            <span>Precisión</span>
+          </div>
+          <div class="pillar">
+            <i data-lucide="trending-up"></i>
+            <span>Escalabilidad</span>
+          </div>
+          <div class="pillar">
+            <i data-lucide="leaf"></i>
+            <span>Eficiencia</span>
+          </div>
+          <div class="pillar">
+            <i data-lucide="lightbulb"></i>
+            <span>Innovación</span>
+          </div>
+        </div>
+        <a href="#inicio" class="btn btn-primary">Volver al inicio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       FOOTER
+  ============================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <img
+            src="img/logo.png"
+            alt="Logo FillPro Systems"
+            class="footer-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <span class="footer-logo-text" style="display:none;">
+            <span class="logo-fill">Fill</span><span class="logo-pro">Pro</span> Systems
+          </span>
+          <p>Soluciones automatizadas para sistemas de embotellamiento industrial.</p>
+        </div>
+
+        <div class="footer-info">
+          <h4>Proyecto Académico</h4>
+          <p>Grupo 3 — Universidad</p>
+          <p>Automatización Industrial</p>
+          <p>Sistemas Mecatrónicos</p>
+        </div>
+
+        <div class="footer-team">
+          <h4>Equipo Fundador</h4>
+          <ul>
+            <li>Eric Espinosa</li>
+            <li>Jovani Montenegro</li>
+            <li>Diego De León</li>
+            <li>Walter Eleta</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 FillPro Systems — Grupo 3 · Proyecto Universitario de Automatización Industrial</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
